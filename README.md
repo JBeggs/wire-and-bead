@@ -1,6 +1,8 @@
 # Wire and Bead
 
-A Next.js e-commerce storefront (fork of the Past and Present template, brand-neutralised). Branding and **tenant-specific business rules** are read at runtime from django-crm **`SiteSetting`** rows (via `/news/site-settings/`) and normalised through `getCompany()` / `getSiteSetting()` — set `NEXT_PUBLIC_COMPANY_SLUG` to point this app at your tenant. See [PLAN-01-WIRE-AND-BEAD.md](../PLAN-01-WIRE-AND-BEAD.md) for the full contract (policy keys, money/locale helpers, `storefront_shelves` JSON).
+**Live demo:** https://wire-and-bead.vercel.app
+
+A Next.js e-commerce storefront (fork of the Past and Present template, brand-neutralised). Branding and **tenant-specific business rules** are read at runtime from django-crm **`SiteSetting`** rows (via `/news/site-settings/`) and normalised through `getCompany()` / `getSiteSetting()` — set `NEXT_PUBLIC_COMPANY_SLUG` to point this app at your tenant. See PLAN-01-WIRE-AND-BEAD.md (kept in the original monorepo, not in this repo) for the full contract (policy keys, money/locale helpers, `storefront_shelves` JSON).
 
 ## Overview
 
@@ -166,3 +168,13 @@ This site connects to the Django CRM backend. Ensure:
 - `npm run build` - Build for production
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
+
+## Deployment and CI
+
+- Deployed on Vercel (https://wire-and-bead.vercel.app). `vercel.json` sets the build command to `npm run lint && npm run test && npm run build`, so lint and unit tests must pass for a deploy to succeed.
+- GitHub Actions (`.github/workflows/test.yml`) runs `npm ci`, `npm run lint` and `npm run test` on pushes and pull requests to `main`.
+- Cypress end-to-end specs live in `cypress/e2e` (`npm run test:e2e`, needs the backend running); see `TESTING.md`.
+
+## Environment
+
+Copy `env-template.txt` to `.env.local`. Real `.env*` files are git-ignored; only the example files are committed. `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_COMPANY_SLUG` are the settings that matter for a normal run.
